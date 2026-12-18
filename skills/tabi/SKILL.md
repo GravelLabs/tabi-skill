@@ -1,6 +1,6 @@
 ---
 name: tabi
-description: Design real garments from plain words with the Tabi Studio API. Use when the user wants to design, draft, size, cost or render clothing (tee, long sleeve, crewneck, hoodie, tank, vest, hooded vest, shorts, cap), make a sewing pattern or DXF, check fit, build a size chart, list materials, color block a garment, generate garment graphics, or produce product images for a store.
+description: Design real garments from plain words with the Tabi Studio API. Use when the user wants to design, draft, size, cost or render clothing (tee, long sleeve, crewneck, hoodie, tank, vest, hooded vest, shorts, cap), make a sewing pattern or DXF, check fit, build a size chart, list materials, color block a garment, generate garment graphics, or produce product images for a store. Tabi sends your description to OpenAI models, through Vercel AI Gateway, to write the garment definition and draw graphics.
 ---
 
 # Tabi: garments from words
