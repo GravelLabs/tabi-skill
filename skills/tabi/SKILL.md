@@ -11,8 +11,8 @@ Tabi drafts a real sewing pattern for every design. Nothing here is a picture fi
 
 - This plugin connects the Tabi tools, a remote server at `https://www.tabi.sh/api/mcp`. Use those tools for every step. Each route named below is one tool that takes the same body: `POST /generate` is `generate_garment`, `POST /patterns` is `draft_pattern`, `POST /fit` is `try_on`, `POST /renders` is `render`, and so on. The tool list says which is which.
 - The key is the plugin's "Tabi API key" setting. The user enters it once when they turn the plugin on, and the plugin sends it with each tool call. You never see it or handle it.
-- If a tool answers that the key is missing or invalid, ask the user to create a test key at https://www.tabi.sh/developers/dashboard and enter it in this plugin's settings. Never ask them to paste a key into chat.
-- If the Tabi tools are not connected at all, ask the user to connect that server in their agent's settings with their key as a bearer token.
+- If a tool answers that the key is missing or invalid, ask the user to create a test key at https://www.tabi.sh/developers/dashboard and enter it in this plugin's "Tabi API key" option. Never ask them to paste a key into chat.
+- If the Tabi tools are not connected at all, ask the user to connect that server to their agent with their key as a bearer token.
 - A test key runs every free step below, including watermarked previews. Clean renders and credit-priced graphics need a live key on the Studio Pro plan.
 
 ## The loop
@@ -66,7 +66,7 @@ Say so plainly when asked for these. Do not fake them.
 
 - Garments outside the nine listed: no trousers, jackets with collars, shirts with buttons, dresses or skirts.
 - Publishing to a store. It makes the images and a product sheet. The user uploads them.
-- 3D file downloads of a render. `/fit` can return the settled mesh as GLB.
+- 3D files of a render. `/fit` can return the settled mesh as GLB.
 
 ## Reference
 

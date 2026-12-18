@@ -1,6 +1,6 @@
 {
   "name": "tabi-studio",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Design real garments from plain words: sewing patterns, fit simulation, size charts, materials, color blocking, graphics and product images through the Tabi Studio API. Tabi sends your description to OpenAI models, through Vercel AI Gateway, to write the garment definition and draw graphics.",
   "author": {
     "name": "Tabi Studio",
