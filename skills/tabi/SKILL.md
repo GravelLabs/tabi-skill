@@ -19,14 +19,14 @@ Tabi drafts a real sewing pattern for every design. Nothing here is a picture fi
 
 Work through these in order and stop where the user's request ends. Steps 1 to 6 and the preview in step 8 are free.
 
-1. **Draft.** `POST /generate` with `{"prompt": "<the garment in plain words>"}`. Keep `request.definition` from the reply: every later call takes it. Tell the user anything listed in `unsupported`. Never hide it.
+1. **Draft.** `POST /generate` with `{"prompt": "<the garment in plain words>"}`. Settle the garment itself before any artwork: say the fit, length, shoulder, sleeve and fabric weight in the prompt ("oversized, dropped shoulder, cropped, heavyweight fleece"). If the user did not say, ask or propose one. Never send only a color and call it designed. Keep `request.definition` from the reply: every later call takes it. Tell the user anything listed in `unsupported`. Never hide it.
 2. **Revise.** `POST /generate` again with the change as `prompt` and the current `definition` (and `layers` if any). Only what the prompt names changes. You can also edit the JSON and check it with `POST /definitions`.
 3. **Look at the pattern.** `POST /patterns` with `{"definition": ..., "format": "preview"}` returns `preview_svg`. Other formats: `svg` or `pdf` (with `paper` `a4`, `letter` or `full`) for the true-size sewing pattern, `dxf` for apparel CAD. Read `warnings` every time.
 4. **Try it on.** `POST /fit` with `{"definition": ..., "body": {"chest_mm": 1120}}` (shorts take `waist_mm` and `seat_mm`). The reply has a `verdict` of tight, close, regular or loose. Add `"format": "map"` for a stretch picture. If it is tight, raise `fit.chest_ease` or go up a `base_size` and try again.
 5. **Size it.** `POST /sizes` with `{"definition": ..., "sizes": ["S","M","L","XL"]}` returns a definition and finished measurements per size. `POST /recommend` with a `body` picks a size.
 6. **Cost the cloth.** `POST /materials` with `{"definition": ..., "fabric_width_cm": 150}` returns cloth per material and per color, trims and thread. The lengths are estimates and say so.
-7. **Graphics, optional.** `POST /graphics` with `{"prompt": "<the look>", "garment": "hoodie", "brand_name": "...", "dry_run": true}` returns the planned pieces and the credits needed without drawing. The key needs Render access, and a dry run works on a test key. Show the user the plan and price. Draw only after they agree. Put the returned `layers` beside `definition` in the render request.
-8. **Preview.** Add `"output": {"type": "image", "view": "front", "preview": true}` and send `{definition, layers, output}` to `POST /renders`, then poll `GET /renders/{id}` for the `url`. A preview is free, works with a test key, is 540 px and carries a watermark. Each workspace gets 5 a day, so preview the design the user has settled on. Show it to them before any paid render.
+7. **Graphics.** Do not draw artwork yourself or set type from the user's website: it reads as a slide stuck on a garment. Use `POST /graphics` with `{"prompt": "<the look>", "garment": "hoodie", "brand_name": "...", "dry_run": true}`. Describe the look the way a designer would, including any brands or eras the user names as references. Upload their logo and a reference picture with `POST /assets` and pass `logo_asset_id` and `reference_asset_id`. A dry run returns the planned pieces and the credits without drawing, and works on a test key. Show the user the plan and price. Draw only after they agree. Put the returned `layers` beside `definition` in the render request. Skip this step only when the user gives you finished artwork.
+8. **Preview.** Add `"output": {"type": "image", "view": "front", "preview": true}` and send `{definition, layers, output}` to `POST /renders`, then poll `GET /renders/{id}` for the `url`. A preview is free, works with a test key, is 540 px and carries a watermark. Each workspace gets 20 a day. Show it to them before any paid render.
 9. **Render.** For the clean full-size image, drop `preview`, add `"resolution": 1080` and send the body to `POST /quote`. Show the user the credits. Send the same body to `POST /renders` only after they approve, then poll `GET /renders/{id}`.
 
 ## Rules
@@ -36,6 +36,17 @@ Work through these in order and stop where the user's request ends. Steps 1 to 6
 - **Fix validation in one pass.** A 422 lists every problem with its path. Correct them all, then resend.
 - **Keep measurements private.** A definition can carry body measurements. Do not put it in URLs, commits or public logs.
 - **Do not invent fields.** Unknown fields are rejected. The schema is in the OpenAPI file below.
+
+## Monogram repeat
+
+One motif can repeat over the whole garment, body, sleeves and hood, like monogram cloth. Upload the motif with `POST /assets` (a PNG with a transparent background), then add this beside `definition`:
+
+`"print": {"ink": "#c9a56a", "repeat": {"asset_id": "<id>", "spacing_cm": 9, "fill": 0.6, "half_drop": true}}`
+
+- The motif prints in one color, `print.ink`, over `fabric.color`. Close tones look expensive, strong contrast looks loud.
+- `spacing_cm` is the distance between motifs (2 to 40), `fill` how much of its cell each one takes (0.2 to 1), and `half_drop` shifts every other row half a step. `print.angle` turns the grid.
+- Placed `layers` still print on top, so a monogram can carry a chest logo.
+- Not available on caps.
 
 ## Color blocking and seams
 
