@@ -10,8 +10,10 @@ Tabi drafts a real sewing pattern for every design. Nothing here is a picture fi
 ## Setup
 
 - Base URL: `https://www.tabi.sh/api/v1`
-- Send `Authorization: Bearer $TABI_KEY` and `Content-Type: application/json` on every call.
-- Read the key from the `TABI_KEY` environment variable. If it is missing, ask the user to create a test key at https://www.tabi.sh/developers/dashboard and export it. Never ask them to paste a key into chat, and never write it to a file or a URL.
+- Send `Authorization: Bearer <key>` and `Content-Type: application/json` on every call.
+- The key is `$TABI_KEY` if that is set, otherwise the contents of `~/.tabi/key`. Read it inside the command, like `-H "Authorization: Bearer ${TABI_KEY:-$(cat ~/.tabi/key)}"`, so it never appears in chat.
+- If there is no key, run `bash login.sh` from this skill's folder. It prints a link and a short code and opens the browser. Tell the user to check the code and press Approve. The key is saved to `~/.tabi/key` without being shown. If the script says it is still waiting, run it again. Add `--live` for a live key, and only when the user wants to spend credits.
+- Never ask the user to paste a key into chat. Never print a key, put it in a URL or write it into the project.
 - A test key runs every free step below. Rendering and credit-priced graphics need a live key on the Studio Pro plan.
 - If the Tabi MCP server is connected (`https://www.tabi.sh/api/mcp`), use its tools instead of raw HTTP. They are the same operations.
 
