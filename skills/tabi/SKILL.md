@@ -9,13 +9,11 @@ Tabi drafts a real sewing pattern for every design. Nothing here is a picture fi
 
 ## Setup
 
-- Base URL: `https://www.tabi.sh/api/v1`
-- Send `Authorization: Bearer <key>` and `Content-Type: application/json` on every call.
-- The key is `$TABI_KEY` if that is set, otherwise the contents of `~/.tabi/key`. Read it inside the command, like `-H "Authorization: Bearer ${TABI_KEY:-$(cat ~/.tabi/key)}"`, so it never appears in chat.
-- If there is no key, run `bash login.sh` from this skill's folder. It prints a link and a short code and opens the browser. Tell the user to check the code and press Approve. The key is saved to `~/.tabi/key` without being shown. If the script says it is still waiting, run it again. Add `--live` for a live key, and only when the user wants to spend credits. If `login.sh` is not there, ask the user to create a test key at https://www.tabi.sh/developers/dashboard and set `TABI_KEY` in their shell.
-- Never ask the user to paste a key into chat. Never print a key, put it in a URL or write it into the project.
+- This plugin connects the Tabi tools, a remote server at `https://www.tabi.sh/api/mcp`. Use those tools for every step. Each route named below is one tool that takes the same body: `POST /generate` is `generate_garment`, `POST /patterns` is `draft_pattern`, `POST /fit` is `try_on`, `POST /renders` is `render`, and so on. The tool list says which is which.
+- The key is the plugin's "Tabi API key" setting. The user enters it once when they turn the plugin on, and the plugin sends it with each tool call. You never see it or handle it.
+- If a tool answers that the key is missing or invalid, ask the user to create a test key at https://www.tabi.sh/developers/dashboard and enter it in this plugin's settings. Never ask them to paste a key into chat.
+- If the Tabi tools are not connected at all, ask the user to connect that server in their agent's settings with their key as a bearer token.
 - A test key runs every free step below, including watermarked previews. Clean renders and credit-priced graphics need a live key on the Studio Pro plan.
-- If the Tabi MCP server is connected (`https://www.tabi.sh/api/mcp`), use its tools instead of raw HTTP. They are the same operations.
 
 ## The loop
 

@@ -1,7 +1,7 @@
 {
   "name": "tabi-studio",
   "displayName": "Tabi Studio",
-  "version": "1.0.5",
+  "version": "1.1.0",
   "description": "Design real garments from plain words: sewing patterns, fit simulation, size charts, materials, color blocking, graphics and product images through the Tabi Studio API. Tabi sends your description to OpenAI models, through Vercel AI Gateway, to write the garment definition and draw graphics.",
   "author": {
     "name": "Tabi Studio",
@@ -22,5 +22,23 @@
   "icon": "./assets/logo.png",
   "documentationUrl": "https://www.tabi.sh/developers/docs",
   "supportUrl": "https://www.tabi.sh/developers",
-  "privacyPolicyUrl": "https://www.tabi.sh/privacy"
+  "privacyPolicyUrl": "https://www.tabi.sh/privacy",
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "Tabi API key",
+      "description": "A key from https://www.tabi.sh/developers/dashboard. A test key is free and covers drafting, patterns, fit, sizes, materials and watermarked previews.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "tabi": {
+      "type": "http",
+      "url": "https://www.tabi.sh/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_key}"
+      }
+    }
+  }
 }

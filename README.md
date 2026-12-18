@@ -41,17 +41,13 @@ Tabi reaches both through Vercel AI Gateway. If you send your own key in `X-Open
 
 ## Set up a key
 
-Create a test key at https://www.tabi.sh/developers/dashboard and set it in the shell your agent runs in:
-
-```bash
-export TABI_KEY=tabi_test_...
-```
+Create a test key at https://www.tabi.sh/developers/dashboard. In Claude Code the plugin asks for it once when you turn it on, stores it in your system's credential store and sends it only to `https://www.tabi.sh`. In Codex, connect the server `https://www.tabi.sh/api/mcp` with the key as a bearer token.
 
 A test key covers drafting, patterns, fit, sizes and materials at no cost. Product images and generated graphics need a live key on the Studio Pro plan. The skill quotes the credits and asks you before spending any.
 
 ## What it runs and sends
 
-The plugin is one instruction file, `skills/tabi/SKILL.md`. It contains no code, hooks or bundled servers. The instructions tell your agent to make HTTPS requests to `https://www.tabi.sh/api/v1` with your `TABI_KEY` as a bearer token. Those requests carry your garment description, the garment definition and any body measurements you give.  Nothing else is read from your machine or sent anywhere.
+The plugin is one instruction file, `skills/tabi/SKILL.md`, and a connection to Tabi's remote tool server at `https://www.tabi.sh/api/mcp`. It contains no code or hooks and reads nothing from your machine. Your agent calls Tabi's tools over HTTPS with the key you entered. Those requests carry your garment description, the garment definition and any body measurements you give.  Nothing else is read from your machine or sent anywhere.
 
 ## Links
 
