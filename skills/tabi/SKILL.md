@@ -14,12 +14,12 @@ Tabi drafts a real sewing pattern for every design. Nothing here is a picture fi
 - The key is `$TABI_KEY` if that is set, otherwise the contents of `~/.tabi/key`. Read it inside the command, like `-H "Authorization: Bearer ${TABI_KEY:-$(cat ~/.tabi/key)}"`, so it never appears in chat.
 - If there is no key, run `bash login.sh` from this skill's folder. It prints a link and a short code and opens the browser. Tell the user to check the code and press Approve. The key is saved to `~/.tabi/key` without being shown. If the script says it is still waiting, run it again. Add `--live` for a live key, and only when the user wants to spend credits. If `login.sh` is not there, ask the user to create a test key at https://www.tabi.sh/developers/dashboard and set `TABI_KEY` in their shell.
 - Never ask the user to paste a key into chat. Never print a key, put it in a URL or write it into the project.
-- A test key runs every free step below. Rendering and credit-priced graphics need a live key on the Studio Pro plan.
+- A test key runs every free step below, including watermarked previews. Clean renders and credit-priced graphics need a live key on the Studio Pro plan.
 - If the Tabi MCP server is connected (`https://www.tabi.sh/api/mcp`), use its tools instead of raw HTTP. They are the same operations.
 
 ## The loop
 
-Work through these in order and stop where the user's request ends. Steps 1 to 6 are free.
+Work through these in order and stop where the user's request ends. Steps 1 to 6 and the preview in step 8 are free.
 
 1. **Draft.** `POST /generate` with `{"prompt": "<the garment in plain words>"}`. Keep `request.definition` from the reply: every later call takes it. Tell the user anything listed in `unsupported`. Never hide it.
 2. **Revise.** `POST /generate` again with the change as `prompt` and the current `definition` (and `layers` if any). Only what the prompt names changes. You can also edit the JSON and check it with `POST /definitions`.
@@ -28,7 +28,8 @@ Work through these in order and stop where the user's request ends. Steps 1 to 6
 5. **Size it.** `POST /sizes` with `{"definition": ..., "sizes": ["S","M","L","XL"]}` returns a definition and finished measurements per size. `POST /recommend` with a `body` picks a size.
 6. **Cost the cloth.** `POST /materials` with `{"definition": ..., "fabric_width_cm": 150}` returns cloth per material and per color, trims and thread. The lengths are estimates and say so.
 7. **Graphics, optional.** `POST /graphics` with `{"prompt": "<the look>", "garment": "hoodie", "brand_name": "...", "dry_run": true}` returns the planned pieces and the credits needed without drawing. The key needs Render access, and a dry run works on a test key. Show the user the plan and price. Draw only after they agree. Put the returned `layers` beside `definition` in the render request.
-8. **Render.** Add `"output": {"type": "image", "view": "front", "resolution": 1080}` and send `{definition, layers, output}` to `POST /quote`. Show the user the credits. Send the same body to `POST /renders` only after they approve, then poll `GET /renders/{id}`.
+8. **Preview.** Add `"output": {"type": "image", "view": "front", "preview": true}` and send `{definition, layers, output}` to `POST /renders`, then poll `GET /renders/{id}` for the `url`. A preview is free, works with a test key, is 540 px and carries a watermark. Each workspace gets 5 a day, so preview the design the user has settled on. Show it to them before any paid render.
+9. **Render.** For the clean full-size image, drop `preview`, add `"resolution": 1080` and send the body to `POST /quote`. Show the user the credits. Send the same body to `POST /renders` only after they approve, then poll `GET /renders/{id}`.
 
 ## Rules
 
