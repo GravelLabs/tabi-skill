@@ -41,13 +41,17 @@ Tabi reaches both through Vercel AI Gateway. If you send your own key in `X-Open
 
 ## Set up a key
 
-The first time your agent needs a key it runs `skills/tabi/login.sh`. Your browser opens a Tabi page, you press Approve, and a test key is saved to `~/.tabi/key`. The key is never printed. You can also create one at https://www.tabi.sh/developers/dashboard and set `TABI_KEY` yourself.
+Create a test key at https://www.tabi.sh/developers/dashboard and set it in the shell your agent runs in:
+
+```bash
+export TABI_KEY=tabi_test_...
+```
 
 A test key covers drafting, patterns, fit, sizes and materials at no cost. Product images and generated graphics need a live key on the Studio Pro plan. The skill quotes the credits and asks you before spending any.
 
 ## What it runs and sends
 
-The plugin is one instruction file, `skills/tabi/SKILL.md`, and one short shell script, `skills/tabi/login.sh`. It has no hooks or bundled servers. The script opens the Tabi sign-in page, waits for your approval and writes the key to `~/.tabi/key`. The instructions tell your agent to make HTTPS requests to `https://www.tabi.sh/api/v1` with that key as a bearer token. Those requests carry your garment description, the garment definition and any body measurements you give.  Nothing else is read from your machine or sent anywhere.
+The plugin is one instruction file, `skills/tabi/SKILL.md`. It contains no code, hooks or bundled servers. The instructions tell your agent to make HTTPS requests to `https://www.tabi.sh/api/v1` with your `TABI_KEY` as a bearer token. Those requests carry your garment description, the garment definition and any body measurements you give.  Nothing else is read from your machine or sent anywhere.
 
 ## Links
 
