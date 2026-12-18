@@ -1,12 +1,12 @@
 {
-  "name": "tabi",
-  "description": "The Tabi skill: design real garments from plain words.",
+  "name": "tabi-studio",
+  "description": "The Tabi Studio skill: design real garments from plain words.",
   "owner": {
-    "name": "Tabi"
+    "name": "Tabi Studio"
   },
   "plugins": [
     {
-      "name": "tabi",
+      "name": "tabi-studio",
       "source": "./"
     }
   ]

@@ -1,18 +1,29 @@
 {
-  "name": "tabi",
-  "version": "1.0.0",
+  "name": "tabi-studio",
+  "version": "1.0.1",
   "description": "Design real garments from plain words: sewing patterns, fit simulation, size charts, materials, color blocking, graphics and product images through the Tabi Studio API.",
-  "author": { "name": "Tabi", "url": "https://www.tabi.sh" },
+  "author": {
+    "name": "Tabi Studio",
+    "url": "https://www.tabi.sh"
+  },
   "homepage": "https://www.tabi.sh/developers/skill",
   "repository": "https://github.com/GravelLabs/tabi-skill",
   "license": "MIT",
-  "keywords": ["fashion", "apparel", "sewing-pattern", "garment", "3d", "mockups", "dxf"],
+  "keywords": [
+    "fashion",
+    "apparel",
+    "sewing-pattern",
+    "garment",
+    "3d",
+    "mockups",
+    "dxf"
+  ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Tabi",
+    "displayName": "Tabi Studio",
     "shortDescription": "Design garments from words",
     "longDescription": "Tabi drafts a real sewing pattern for every design. Describe a tee, hoodie, crewneck, tank, vest, shorts or cap in plain words and get the cut pieces, a fit check on a body, a graded size chart, the cloth and trims to buy, a DXF for the factory, and product images. Drafting, patterns, fit, sizes and materials are free with a test key. Images and generated graphics use credits, and the skill asks before spending any.",
-    "developerName": "Tabi",
+    "developerName": "Tabi Studio",
     "category": "Design",
     "capabilities": [],
     "logo": "./assets/logo.png",
@@ -20,6 +31,8 @@
     "websiteURL": "https://www.tabi.sh/developers/skill",
     "supportURL": "https://www.tabi.sh/developers",
     "privacyPolicyURL": "https://www.tabi.sh/privacy",
-    "defaultPrompt": ["Design a hoodie with a cream top half, black bottom half and red sleeves, and show me the pattern pieces."]
+    "defaultPrompt": [
+      "Design a hoodie with a cream top half, black bottom half and red sleeves, and show me the pattern pieces."
+    ]
   }
 }

@@ -1,4 +1,4 @@
-# Tabi skill
+# Tabi Studio skill
 
 Design real garments from plain words in your coding agent. Tabi drafts a sewing pattern for every design, so the pieces, the fit, the size chart and the cloth all come from the same measurements.
 
@@ -18,21 +18,17 @@ Claude Code:
 
 ```
 claude plugin marketplace add GravelLabs/tabi-skill
-claude plugin install tabi@tabi
+claude plugin install tabi-studio@tabi-studio
 ```
 
 Codex:
 
 ```
 codex plugin marketplace add GravelLabs/tabi-skill
-codex plugin add tabi@tabi
+codex plugin add tabi-studio@tabi-studio
 ```
 
-Any agent that reads skill folders (Claude Code, Codex, Cursor):
-
-```
-curl -fsSL https://www.tabi.sh/developers/install.sh | bash
-```
+For Cursor and other agents that read skill folders, see the manual install on the [skill page](https://www.tabi.sh/developers/skill).
 
 ## Set up a key
 
