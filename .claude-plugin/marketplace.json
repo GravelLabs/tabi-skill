@@ -1,0 +1,13 @@
+{
+  "name": "tabi",
+  "description": "The Tabi skill: design real garments from plain words.",
+  "owner": {
+    "name": "Tabi"
+  },
+  "plugins": [
+    {
+      "name": "tabi",
+      "source": "./"
+    }
+  ]
+}

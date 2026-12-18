@@ -1,0 +1,15 @@
+{
+  "name": "tabi",
+  "displayName": "Tabi",
+  "version": "1.0.0",
+  "description": "Design real garments from plain words: sewing patterns, fit simulation, size charts, materials, color blocking, graphics and product images through the Tabi Studio API.",
+  "author": { "name": "Tabi", "url": "https://www.tabi.sh" },
+  "homepage": "https://www.tabi.sh/developers/skill",
+  "repository": "https://github.com/GravelLabs/tabi-skill",
+  "license": "MIT",
+  "keywords": ["fashion", "apparel", "sewing-pattern", "garment", "3d", "mockups", "dxf"],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://www.tabi.sh/developers/docs",
+  "supportUrl": "https://www.tabi.sh/developers",
+  "privacyPolicyUrl": "https://www.tabi.sh/privacy"
+}
