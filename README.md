@@ -10,7 +10,7 @@ Ask for things like:
 - How much fleece do I need for 120 units on 150 cm cloth, by color?
 - Make the pattern as a DXF for my factory.
 - Repeat my logo over the whole hoodie as a tonal monogram.
-- Make this hoodie game-ready at 10,000 triangles and put it on my Mixamo character.
+- Make this hoodie game-ready at 10,000 triangles and put it on my Mixamo character over a pair of jeans.
 
 It covers tees, long sleeves, crewnecks, hoodies, tanks, vests, hooded vests, shorts and caps.
 
