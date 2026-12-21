@@ -1,6 +1,6 @@
 ---
 name: tabi
-description: Design real garments from plain words with the Tabi Studio API. Use when the user wants to design, draft, size, cost or render clothing (tee, long sleeve, crewneck, hoodie, tank, vest, hooded vest, shorts, cap), make a sewing pattern or DXF, check fit, build a size chart, list materials, color block a garment, generate garment graphics, or produce product images for a store. Tabi sends your description to OpenAI models, through Vercel AI Gateway, to write the garment definition and draw graphics.
+description: Design real garments from plain words with the Tabi Studio API. Use when the user wants to design, draft, size, cost or render clothing (tee, long sleeve, crewneck, hoodie, tank, vest, hooded vest, shorts, cap), make a sewing pattern or DXF, check fit, build a size chart, list materials, color block a garment, generate garment graphics, produce product images for a store, or make rigged, game-ready 3D clothing (GLB) for a Mixamo character in Unity, Unreal, Godot, Blender or three.js. Tabi sends your description to OpenAI models, through Vercel AI Gateway, to write the garment definition and draw graphics.
 ---
 
 # Tabi: garments from words
@@ -37,6 +37,23 @@ Work through these in order and stop where the user's request ends. Steps 1 to 6
 - **Keep measurements private.** A definition can carry body measurements. Do not put it in URLs, commits or public logs.
 - **Do not invent fields.** Unknown fields are rejected. The schema is in the OpenAPI file below.
 
+## Game clothing
+
+For a game, engine or 3D scene, make the garment with steps 1 and 2, then ask for a model in place of a picture.
+
+1. **Check it is on.** Send `{"definition": ..., "output": {"type": "glb", "rig": "mixamo", "preview": true}}` to `POST /quote`. If `supported` is false, this deployment does not make 3D files yet. Tell the user and stop there.
+2. **Try it free.** Send the same body to `POST /renders` and poll `GET /renders/{id}` for the `url`. A preview model is marked, has a 1024 px texture and at most 8,000 triangles, works with a test key and shares the preview allowance with pictures. A model takes about a minute.
+3. **Put it on the character.** Download the script once with `curl -fsSLO https://www.tabi.sh/developers/dress.mjs`, then run `node dress.mjs character.glb hoodie.glb dressed.glb`. It needs Node 22 and nothing else, sizes the garment to the character and keeps the character's own clips. Pass several garments to layer them. Do not bind the skin by bone name yourself: files that went through Blender point their bones another way and the sleeves fly off.
+4. **Look before you hand it over.** Render the dressed file in the T-pose and mid-clip, front and back, with whatever the project has (three.js, Blender, the engine). If skin shows through the cloth, run it again with `--ease 1.1` and go up in steps of 0.05. If the garment hides a body part completely, hide that part of the character instead.
+5. **Final file.** Drop `preview` and set the budget: `"texture"` 1024, 2048 or 4096, `"triangles"` from 1,000 (folds hold up well to about 2,500), `"lods"` 0 to 3. Start from 2048 and 20,000 for a main character, 1024 and 5,000 for a crowd. Quote it, get the user's yes, then render and dress it again.
+
+- `rig` works on a tee, long sleeve, crewneck, hoodie, tank, vest or hooded vest sent as a `definition`. Leave it out for shorts, pants and caps, which come as still meshes.
+- The character must be a GLB with a Mixamo skeleton bound in a T-pose. Convert an FBX in Blender first.
+- Units are metres and y is up. The garment is one material: a colour atlas and a repeating fabric normal map on the second UV set.
+- **Godot** needs `https://www.tabi.sh/developers/tabi_fabric.gd` in the project and `TabiFabric.fix(scene)` after loading, or the cloth looks like matted fur.
+- Unity, Unreal and Godot ignore the `lods` in the file. Ask for one file per level there, with `triangles` and no `lods`.
+- The cloth follows the bones. It does not swing or wrinkle as the character moves. Say so if the user expects live cloth.
+
 ## Monogram repeat
 
 One motif can repeat over the whole garment, body, sleeves and hood, like monogram cloth. Upload the motif with `POST /assets` (a PNG with a transparent background), then add this beside `definition`:
@@ -66,7 +83,7 @@ Say so plainly when asked for these. Do not fake them.
 
 - Garments outside the nine listed: no trousers, jackets with collars, shirts with buttons, dresses or skirts.
 - Publishing to a store. It makes the images and a product sheet. The user uploads them.
-- 3D files of a render. `/fit` can return the settled mesh as GLB.
+- Live cloth physics, or a skeleton for shorts, pants, caps and stock garments.
 
 ## Reference
 
