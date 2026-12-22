@@ -39,7 +39,7 @@ A test key covers drafting, patterns, fit, sizes, materials and watermarked prev
 
 ## What it sends
 
-The plugin is one set of instructions and a connection to Tabi's remote tool server. It contains no code or hooks and reads nothing from your machine. For game clothing the instructions have your agent download [dress.mjs](https://www.tabi.sh/developers/dress.mjs), a script that puts a garment on your character. It runs on your machine, and your character file is never uploaded. Your agent calls Tabi's tools over HTTPS with the key you entered. Those requests carry your garment description, the garment definition, any artwork you give it and any body measurements you give.
+The plugin is one set of instructions, two small scripts and a connection to Tabi's remote tool server. It has no hooks. For game clothing your agent runs [dress.mjs](skills/tabi/scripts/dress.mjs), which puts a garment on your character. It reads only the files you name, uses no network, and your character file is never uploaded. [tabi_fabric.gd](skills/tabi/scripts/tabi_fabric.gd) fixes the cloth material in Godot. Your agent calls Tabi's tools over HTTPS with the key you entered. Those requests carry your garment description, the garment definition, any artwork you give it and any body measurements you give.
 
 ## Links
 
