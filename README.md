@@ -12,7 +12,7 @@ Ask for things like:
 - Repeat my logo over the whole hoodie as a tonal monogram.
 - Make this hoodie game-ready at 10,000 triangles and put it on my Mixamo character over a pair of jeans.
 
-It covers tees, long sleeves, crewnecks, hoodies, tanks, vests, hooded vests, shorts and caps.
+It covers tees, long sleeves, crewnecks, hoodies, tanks, vests, quarter-zips, hooded vests, shorts, pants and caps.
 
 ## Another AI model writes part of the result
 
@@ -22,6 +22,14 @@ Two steps are written by AI models that Tabi calls, not by your coding agent:
 - **Graphics:** your description, and any logo or reference image you give, go to an OpenAI language model that plans the pieces and an OpenAI image model that draws them.
 
 Tabi reaches both through Vercel AI Gateway. Patterns, fit, sizes, materials and renders use no AI model.
+
+## Install
+
+In Claude Code:
+
+```
+/plugin install tabi-studio --marketplace GravelLabs/tabi-skill
+```
 
 ## Your key
 

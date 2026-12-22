@@ -1,6 +1,6 @@
 ---
 name: tabi
-description: Design real garments from plain words with the Tabi Studio API. Use when the user wants to design, draft, size, cost or render clothing (tee, long sleeve, crewneck, hoodie, tank, vest, hooded vest, shorts, pants, cap), make a sewing pattern or DXF, check fit, build a size chart, list materials, color block a garment, generate garment graphics, produce product images for a store, or make rigged, game-ready 3D clothing (GLB) for a Mixamo character in Unity, Unreal, Godot, Blender or three.js. Tabi sends your description to OpenAI models, through Vercel AI Gateway, to write the garment definition and draw graphics.
+description: Design real garments from plain words with the Tabi Studio API. Use when the user wants to design, draft, size, cost or render clothing (tee, long sleeve, crewneck, hoodie, tank, vest, quarter-zip, hooded vest, shorts, pants, cap), make a sewing pattern or DXF, check fit, build a size chart, list materials, color block a garment, generate garment graphics, produce product images for a store, or make rigged, game-ready 3D clothing (GLB) for a Mixamo character in Unity, Unreal, Godot, Blender or three.js. Tabi sends your description to OpenAI models, through Vercel AI Gateway, to write the garment definition and draw graphics.
 ---
 
 # Tabi: garments from words
@@ -81,13 +81,14 @@ A panel color without its seam changes nothing, and `warnings` will say so. Shor
 
 Say so plainly when asked for these. Do not fake them.
 
-- Garments outside the nine listed: no trousers, jackets with collars, shirts with buttons, dresses or skirts.
+- Garments outside the list at the top: no jackets with collars, shirts with buttons, dresses or skirts.
 - Publishing to a store. It makes the images and a product sheet. The user uploads them.
-- Live cloth physics, or a skeleton for shorts, pants, caps and stock garments.
+- Live cloth physics, or a skeleton for caps and stock garments.
 
 ## Reference
 
 - Agent summary with limits and prices: https://www.tabi.sh/developers/llms.txt
 - Every request and response schema: https://www.tabi.sh/developers/openapi.json
 - A runnable script for steps 1 to 6: https://www.tabi.sh/developers/garment.mjs
+- A runnable script for all of Game clothing, from briefs to a dressed character: https://www.tabi.sh/developers/outfit.mjs (needs dress.mjs beside it)
 - Worked examples: https://www.tabi.sh/developers/docs
