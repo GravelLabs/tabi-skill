@@ -3,7 +3,7 @@
   "name": "io.github.GravelLabs/tabi-studio",
   "title": "Tabi Studio",
   "description": "Design real garments from words: sewing patterns, fit, sizes, images and rigged 3D clothing.",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "websiteUrl": "https://www.tabi.sh/developers",
   "repository": { "url": "https://github.com/GravelLabs/tabi-skill", "source": "github" },
   "remotes": [
