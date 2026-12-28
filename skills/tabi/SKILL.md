@@ -1,32 +1,57 @@
 ---
 name: tabi
-description: Design real garments from plain words with the Tabi Studio API. Use when the user wants to design, draft, size, cost or render clothing (tee, long sleeve, crewneck, hoodie, tank, vest, quarter-zip, hooded vest, shorts, pants, cap), make a sewing pattern or DXF, check fit, build a size chart, list materials, color block a garment, generate garment graphics, produce product images for a store, or make rigged, game-ready 3D clothing (GLB) for a Mixamo character in Unity, Unreal, Godot, Blender or three.js. Tabi sends your description to OpenAI models, through Vercel AI Gateway, to write the garment definition and draw graphics.
+description: Design real garments from plain words with the Tabi Studio API. Use when the user wants to design, draft, size, cost or render clothing (tee, long sleeve, crewneck, hoodie, tank, vest, quarter-zip, hooded vest, shorts, pants, cap, printed work gloves), make a sewing pattern or DXF, check fit, build a size chart, list materials, color block a garment, place Micrographics symbols, labels and finger marks, generate garment graphics, produce product images for a store, or make rigged, game-ready 3D clothing (GLB) for a Mixamo character in Unity, Unreal, Godot, Blender or three.js. Tabi sends your description to OpenAI models, through Vercel AI Gateway, to write the garment definition and draw AI artwork. Micrographics use deterministic recipes.
 ---
 
 # Tabi: garments from words
 
-Tabi drafts a real sewing pattern for every design. Nothing here is a picture first: the pieces, measurements, fit and cloth all come from the pattern, and the render is a photo of that pattern sewn up.
+For cut-and-sew garments, the pattern drives the measurements, fit, cloth usage and render. Work gloves use a product model.
+
+## Micrographics
+
+For a geometric symbol, label, coordinated set or finger lettering, use a `micrographic` layer. A seed and settings reproduce the design. No AI drawing, asset upload or `/graphics` call is needed. For a standalone SVG, offer the [visual editor](https://www.tabi.sh/micrographics) or [standalone generator and skill](https://github.com/GravelLabs/micrographics). A garment and API key are unnecessary for standalone generation.
+
+For garment placement, include the layer in `layers` alongside the garment definition or product settings. If the user brings a generator result, copy its entire `recipe` to `micrographic`, including any `source`, `tuning` and `alternate`. Copy `ink` to `color`. Use one source per layer. Keep placement, print technique and ink separate from the recipe.
+
+This example places a 7 cm mark on the left chest of a tee.
+
+```json
+{"micrographic":{"kind":"radial","seed":279240},"mode":"ink","color":"#244be6","placement":"left-chest","width_cm":7}
+```
+
+For work gloves, use a product request such as `{"garment":"gloves","color":"#f3f1e9"}` with `layers` and `output`. Skip sewing patterns, grading and fit simulation. Keep the finger print and palm symbol independently editable. This pair of layers prints on both gloves. Set `glove` on one layer to target only `left` or `right`.
+
+```json
+[
+  {"micrographic":{"kind":"lanes","seed":2814},"placement":"fingers","gloveFace":"palm","mode":"ink","color":"#244be6","technique":"water-based"},
+  {"micrographic":{"kind":"grid","seed":2292,"tuning":{"rows":3,"columns":6,"symmetry":"Mirror","axis":"Vertical","cells":"..5.1...c.c"}},"placement":"front","gloveFace":"palm","mode":"ink","color":"#e5411d","technique":"water-based"}
+]
+```
+
+For a visual edit link, encode the recipe fields in the query at `https://www.tabi.sh/micrographics`. For example, [edit the chest mark](https://www.tabi.sh/micrographics?kind=radial&seed=279240&ink=244be6). Use the generator’s exact `editUrl` when available. Links can contain custom text, so keep private designs local unless the user authorizes sharing.
+
+Use the same seed when changing ink, size or placement. For a companion mark, try `alternate: true`. Check the connected tool's supported kinds and controls before sending a recipe. If a newer local design is unsupported, keep the original SVG and explain the limitation. Never silently replace a user's design or switch to paid generation.
 
 ## Setup
 
-- This plugin connects the Tabi tools, a remote server at `https://www.tabi.sh/api/mcp`. Use those tools for every step. Each route named below is one tool that takes the same body: `POST /generate` is `generate_garment`, `POST /patterns` is `draft_pattern`, `POST /fit` is `try_on`, `POST /renders` is `render`, and so on. The tool list says which is which.
+- This plugin connects the Tabi tools, a remote server at `https://www.tabi.sh/api/mcp`. Use those tools for garment and render requests. Each route named below is one tool that takes the same body: `POST /generate` is `generate_garment`, `POST /patterns` is `draft_pattern`, `POST /fit` is `try_on`, `POST /renders` is `render`, and so on. The tool list says which is which.
 - The key is the plugin's "Tabi API key" setting. The user enters it once when they turn the plugin on, and the plugin sends it with each tool call. You never see it or handle it.
 - If a tool answers that the key is missing or invalid, ask the user to create a test key at https://www.tabi.sh/developers/dashboard and enter it in this plugin's "Tabi API key" option. Never ask them to paste a key into chat.
 - If the Tabi tools are not connected at all, ask the user to connect that server to their agent with their key as a bearer token.
 - A test key runs every free step below, including watermarked previews. Clean renders and credit-priced graphics need a live key on the Studio Pro plan.
 
-## The loop
+## Garment workflow
 
 Work through these in order and stop where the user's request ends. Steps 1 to 6 and the preview in step 8 are free.
 
-1. **Draft.** `POST /generate` with `{"prompt": "<the garment in plain words>"}`. Settle the garment itself before any artwork: say the fit, length, shoulder, sleeve and fabric weight in the prompt ("oversized, dropped shoulder, cropped, heavyweight fleece"). If the user did not say, ask or propose one. Never send only a color and call it designed. Keep `request.definition` from the reply: every later call takes it. Tell the user anything listed in `unsupported`. Never hide it.
+1. **Draft.** For work gloves, use the product request above and go to step 7. For a sewn garment, use `POST /generate` with `{"prompt": "<the garment in plain words>"}`. Settle the garment itself before any artwork: say the fit, length, shoulder, sleeve and fabric weight in the prompt ("oversized, dropped shoulder, cropped, heavyweight fleece"). If the user did not say, ask or propose one. Never send only a color and call it designed. Keep `request.definition` from the reply: every later call takes it. Tell the user anything listed in `unsupported`. Never hide it.
 2. **Revise.** `POST /generate` again with the change as `prompt` and the current `definition` (and `layers` if any). Only what the prompt names changes. You can also edit the JSON and check it with `POST /definitions`.
 3. **Look at the pattern.** `POST /patterns` with `{"definition": ..., "format": "preview"}` returns `preview_svg`. Other formats: `svg` or `pdf` (with `paper` `a4`, `letter` or `full`) for the true-size sewing pattern, `dxf` for apparel CAD. Read `warnings` every time.
 4. **Try it on.** `POST /fit` with `{"definition": ..., "body": {"chest_mm": 1120}}` (shorts take `waist_mm` and `seat_mm`). The reply has a `verdict` of tight, close, regular or loose. Add `"format": "map"` for a stretch picture. If it is tight, raise `fit.chest_ease` or go up a `base_size` and try again.
 5. **Size it.** `POST /sizes` with `{"definition": ..., "sizes": ["S","M","L","XL"]}` returns a definition and finished measurements per size. `POST /recommend` with a `body` picks a size.
 6. **Cost the cloth.** `POST /materials` with `{"definition": ..., "fabric_width_cm": 150}` returns cloth per material and per color, trims and thread. The lengths are estimates and say so.
-7. **Graphics.** Do not draw artwork yourself or set type from the user's website: it reads as a slide stuck on a garment. Use `POST /graphics` with `{"prompt": "<the look>", "garment": "hoodie", "brand_name": "...", "dry_run": true}`. Describe the look the way a designer would, including any brands or eras the user names as references. Upload their logo and a reference picture with `POST /assets` and pass `logo_asset_id` and `reference_asset_id`. A dry run returns the planned pieces and the credits without drawing, and works on a test key. Show the user the plan and price. Draw only after they agree. Put the returned `layers` beside `definition` in the render request. Skip this step only when the user gives you finished artwork.
-8. **Preview.** Add `"output": {"type": "image", "view": "front", "preview": true}` and send `{definition, layers, output}` to `POST /renders`, then poll `GET /renders/{id}` for the `url`. A preview is free, works with a test key, is 540 px and carries a watermark. Each workspace gets 20 a day and 60 in any 30 days, so preview what the user has settled on. Show it to them before any paid render.
+7. **Graphics.** For symbols and labels, follow Micrographics above. Keep finished artwork as supplied. For AI illustration, use `POST /graphics` with `{"prompt": "<the look>", "garment": "hoodie", "brand_name": "...", "dry_run": true}`. Describe the look the way a designer would, including any brands or eras the user names as references. Upload their logo and a reference picture with `POST /assets` and pass `logo_asset_id` and `reference_asset_id`. A dry run returns the planned pieces and the credits without drawing, and works on a test key. Show the user the plan and price. Draw only after they agree. Put the returned `layers` beside `definition` in the render request.
+8. **Preview.** Add `"output": {"type": "image", "view": "front", "preview": true}` and send the garment request with `layers` and `output` to `POST /renders`, then poll `GET /renders/{id}` for the `url`. A preview is free, works with a test key, is 540 px and carries a watermark. Each workspace gets 20 a day and 60 in any 30 days, so preview what the user has settled on. Show it to them before any paid render.
 9. **Render.** For the clean full-size image, drop `preview`, add `"resolution": 1080` and send the body to `POST /quote`. Show the user the credits. Send the same body to `POST /renders` only after they approve, then poll `GET /renders/{id}`.
 
 ## Rules

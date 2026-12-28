@@ -1,7 +1,7 @@
 {
   "name": "tabi-studio",
-  "version": "1.4.4",
-  "description": "Design real garments from plain words: sewing patterns, fit simulation, size charts, materials, color blocking, graphics, product images and rigged game clothing through the Tabi Studio API. Tabi sends your description to OpenAI models, through Vercel AI Gateway, to write the garment definition and draw graphics.",
+  "version": "1.5.0",
+  "description": "Design garments from plain words with sewing patterns, fit checks, size charts, Micrographics, product images and rigged game clothing. Tabi uses OpenAI models through Vercel AI Gateway for garment definitions and AI illustrations. Micrographics use reproducible recipes.",
   "author": {
     "name": "Tabi Studio",
     "url": "https://www.tabi.sh"
@@ -19,13 +19,15 @@
     "dxf",
     "game-assets",
     "glb",
-    "mixamo"
+    "mixamo",
+    "micrographics",
+    "symbols"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Tabi Studio",
     "shortDescription": "Design garments from words",
-    "longDescription": "Tabi drafts a real sewing pattern for every design. Describe a tee, hoodie, crewneck, tank, vest, shorts or cap in plain words and get the cut pieces, a fit check on a body, a graded size chart, the cloth and trims to buy, a DXF for the factory, and product images. Drafting, patterns, fit, sizes and materials are free with a test key. Images and generated graphics use credits, and the skill asks before spending any.",
+    "longDescription": "Tabi drafts sewing patterns for cut-and-sew garments. Describe a tee, hoodie, crewneck, tank, vest, shorts or cap in plain words and get the cut pieces, a fit check on a body, a graded size chart, the cloth and trims to buy, a DXF for the factory, and product images. Drafting, patterns, fit, sizes and materials are free with a test key. Place Micrographics symbols and labels from reusable recipes. Clean images and AI illustrations use credits, and the skill asks before spending any.",
     "developerName": "Tabi Studio",
     "category": "Design",
     "capabilities": [],
@@ -33,7 +35,8 @@
     "supportURL": "https://www.tabi.sh/developers",
     "privacyPolicyURL": "https://www.tabi.sh/privacy",
     "defaultPrompt": [
-      "Design a hoodie with a cream top half, black bottom half and red sleeves, and show me the pattern pieces."
+      "Design a hoodie with a cream top half, black bottom half and red sleeves, and show me the pattern pieces.",
+      "Put a blue radial symbol on a tee and use the same Micrographics seed on a hoodie."
     ]
   }
 }

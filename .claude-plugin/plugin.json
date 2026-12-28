@@ -1,8 +1,8 @@
 {
   "name": "tabi-studio",
   "displayName": "Tabi Studio",
-  "version": "1.4.4",
-  "description": "Design real garments from plain words: sewing patterns, fit simulation, size charts, materials, color blocking, graphics, product images and rigged game clothing through the Tabi Studio API. Tabi sends your description to OpenAI models, through Vercel AI Gateway, to write the garment definition and draw graphics.",
+  "version": "1.5.0",
+  "description": "Design garments from plain words with sewing patterns, fit checks, size charts, Micrographics, product images and rigged game clothing. Tabi uses OpenAI models through Vercel AI Gateway for garment definitions and AI illustrations. Micrographics use reproducible recipes.",
   "author": {
     "name": "Tabi Studio",
     "url": "https://www.tabi.sh"
@@ -20,7 +20,9 @@
     "dxf",
     "game-assets",
     "glb",
-    "mixamo"
+    "mixamo",
+    "micrographics",
+    "symbols"
   ],
   "documentationUrl": "https://www.tabi.sh/developers/docs",
   "supportUrl": "https://www.tabi.sh/developers",

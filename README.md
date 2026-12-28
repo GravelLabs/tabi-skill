@@ -1,6 +1,6 @@
 # Tabi Studio skill
 
-Design real garments from plain words in your coding agent. Tabi drafts a sewing pattern for every design, so the pieces, the fit, the size chart and the cloth all come from the same measurements.
+Design real garments from plain words in your coding agent. For cut-and-sew garments, Tabi uses the same pattern for the pieces, fit, size chart and cloth estimates. Work gloves use a 3D product model.
 
 Ask for things like:
 
@@ -9,17 +9,27 @@ Ask for things like:
 - Will the medium fit a 112 cm chest? Show me where it pulls.
 - How much fleece do I need for 120 units on 150 cm cloth, by color?
 - Make the pattern as a DXF for my factory.
+- Place a cobalt radial mark on the left chest, then reuse the same symbol on a hoodie.
+- Pair blue finger lettering with a red palm symbol on work gloves.
 - Repeat my logo over the whole hoodie as a tonal monogram.
 - Make this hoodie game-ready at 10,000 triangles and put it on my Mixamo character over a pair of jeans.
 
-It covers tees, long sleeves, crewnecks, hoodies, tanks, vests, quarter-zips, hooded vests, shorts, pants and caps.
+Pattern drafting covers tees, long sleeves, crewnecks, hoodies, tanks, vests, quarter-zips, hooded vests, shorts, pants and caps.
 
-## Another AI model writes part of the result
+## Micrographics
+
+Place a geometric mark, label or finger print on a garment by describing it or sharing a recipe. The skill passes the recipe directly to Studio. You can change the color, size and placement independently. This step uses no image generation credits. The usual preview and render limits still apply.
+
+Try “Use radial seed 279240 in blue on the left chest of a white tee, 7 cm wide. Keep the seed and make a second version in forest green.”
+
+For SVG files on their own, [use the editor](https://www.tabi.sh/micrographics) or [install Tabi Micrographics](https://github.com/GravelLabs/micrographics). The standalone package includes a CLI, JavaScript and TypeScript support, and its own agent skill. It works locally without a Tabi account. Studio can use supported recipes directly without installing the package.
+
+## Where AI is used
 
 Two steps are written by AI models that Tabi calls, not by your coding agent:
 
 - **Garment from words:** your description goes to an OpenAI language model, which fills in the garment definition. Tabi's own code then drafts the pattern from that definition.
-- **Graphics:** your description, and any logo or reference image you give, go to an OpenAI language model that plans the pieces and an OpenAI image model that draws them.
+- **AI illustration:** your description, and any logo or reference image you give, go to an OpenAI language model that plans the pieces and an OpenAI image model that draws them.
 
 Tabi reaches both through Vercel AI Gateway. Patterns, fit, sizes, materials and renders use no AI model.
 
@@ -35,7 +45,7 @@ In Claude Code:
 
 Create a free test key in the [Tabi developer dashboard](https://www.tabi.sh/developers/dashboard). The plugin asks for it once when you turn it on, keeps it in your system's credential store and sends it only to Tabi.
 
-A test key covers drafting, patterns, fit, sizes, materials and watermarked previews at no cost. Clean product images and generated graphics need a live key on the Studio Pro plan. The skill quotes the credits and asks you before spending any.
+A test key covers drafting, patterns, fit, sizes, materials and watermarked previews at no cost. Clean product images and AI illustrations need a live key on the Studio Pro plan. The skill quotes the credits and asks you before spending any.
 
 ## What it sends
 
