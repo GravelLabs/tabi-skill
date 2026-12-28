@@ -1,6 +1,6 @@
 {
   "name": "tabi-studio",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Design garments from plain words with sewing patterns, fit checks, size charts, Micrographics, product images and rigged game clothing. Tabi uses OpenAI models through Vercel AI Gateway for garment definitions and AI illustrations. Micrographics use reproducible recipes.",
   "author": {
     "name": "Tabi Studio",

@@ -5,6 +5,7 @@ Design real garments from plain words in your coding agent. For cut-and-sew garm
 Ask for things like:
 
 - Design a cropped washed black hoodie with a cream chest panel and red sleeves, then show me the pattern pieces.
+- Give me a link to it in 3D that I can send to my team.
 - Grade it from S to 2XL and give me the size chart.
 - Will the medium fit a 112 cm chest? Show me where it pulls.
 - How much fleece do I need for 120 units on 150 cm cloth, by color?
@@ -15,6 +16,10 @@ Ask for things like:
 - Make this hoodie game-ready at 10,000 triangles and put it on my Mixamo character over a pair of jeans.
 
 Pattern drafting covers tees, long sleeves, crewnecks, hoodies, tanks, vests, quarter-zips, hooded vests, shorts, pants and caps.
+
+## See it in 3D
+
+Every design can come back as a link. It opens the garment in [Tabi Studio](https://www.tabi.sh/studio?utm_source=github), sewn from its pattern, where anyone you send it to can turn it and edit a copy. No account is needed to open one.
 
 ## Micrographics
 
@@ -41,9 +46,24 @@ In Claude Code:
 /plugin install tabi-studio --marketplace GravelLabs/tabi-skill
 ```
 
+In Codex:
+
+```
+codex plugin marketplace add GravelLabs/tabi-skill
+codex plugin add tabi-studio@tabi-studio
+```
+
+In Gemini CLI:
+
+```
+gemini extensions install https://github.com/GravelLabs/tabi-skill
+```
+
+Any other app that takes a remote MCP server can use `https://www.tabi.sh/api/mcp`.
+
 ## Your key
 
-Create a free test key in the [Tabi developer dashboard](https://www.tabi.sh/developers/dashboard). The plugin asks for it once when you turn it on, keeps it in your system's credential store and sends it only to Tabi.
+Create a free test key in the [Tabi developer dashboard](https://www.tabi.sh/developers/dashboard?utm_source=github). The plugin asks for it once when you turn it on, keeps it in your system's credential store and sends it only to Tabi.
 
 A test key covers drafting, patterns, fit, sizes, materials and watermarked previews at no cost. Clean product images and AI illustrations need a live key on the Studio Pro plan. The skill quotes the credits and asks you before spending any.
 

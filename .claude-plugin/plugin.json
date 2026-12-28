@@ -1,7 +1,7 @@
 {
   "name": "tabi-studio",
   "displayName": "Tabi Studio",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Design garments from plain words with sewing patterns, fit checks, size charts, Micrographics, product images and rigged game clothing. Tabi uses OpenAI models through Vercel AI Gateway for garment definitions and AI illustrations. Micrographics use reproducible recipes.",
   "author": {
     "name": "Tabi Studio",
@@ -31,7 +31,7 @@
     "api_key": {
       "type": "string",
       "title": "Tabi API key",
-      "description": "A key from https://www.tabi.sh/developers/dashboard. A test key is free and covers drafting, patterns, fit, sizes, materials and watermarked previews.",
+      "description": "A test key is free and covers drafting, patterns, fit, sizes, materials, 3D links and watermarked previews. Get one here: https://www.tabi.sh/developers/dashboard?utm_source=claude-plugin",
       "sensitive": true,
       "required": true
     }
