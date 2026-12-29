@@ -13,13 +13,13 @@ Ask for things like:
 - Place a cobalt radial mark on the left chest, then reuse the same symbol on a hoodie.
 - Pair blue finger lettering with a red palm symbol on work gloves.
 - Repeat my logo over the whole hoodie as a tonal monogram.
-- Make this hoodie game-ready at 10,000 triangles and put it on my Mixamo character over a pair of jeans.
+- Make this hoodie as a game-ready 3D file for a Mixamo character, at 10,000 triangles.
 
 Pattern drafting covers tees, long sleeves, crewnecks, hoodies, tanks, vests, quarter-zips, hooded vests, shorts, pants and caps.
 
 ## See it in 3D
 
-Every design can come back as a link. It opens the garment in [Tabi Studio](https://www.tabi.sh/studio?utm_source=github), sewn from its pattern, where anyone you send it to can turn it and edit a copy. No account is needed to open one.
+Ask for a link to any design. It opens the garment in [Tabi Studio](https://www.tabi.sh/studio?utm_source=github), sewn from its pattern, where anyone you send it to can turn it and edit a copy. No account is needed to open one. Making a link stores the design with Tabi, and anyone who has the link can see it, so the skill asks you first.
 
 ## Micrographics
 
@@ -27,7 +27,7 @@ Place a geometric mark, label or finger print on a garment by describing it or s
 
 Try “Use radial seed 279240 in blue on the left chest of a white tee, 7 cm wide. Keep the seed and make a second version in forest green.”
 
-For SVG files on their own, [use the editor](https://www.tabi.sh/micrographics) or [install Tabi Micrographics](https://github.com/GravelLabs/micrographics). The standalone package includes a CLI, JavaScript and TypeScript support, and its own agent skill. It works locally without a Tabi account. Studio can use supported recipes directly without installing the package.
+For SVG files on their own, use the [Micrographics editor](https://www.tabi.sh/micrographics).
 
 ## Where AI is used
 
@@ -38,29 +38,6 @@ Two steps are written by AI models that Tabi calls, not by your coding agent:
 
 Tabi reaches both through Vercel AI Gateway. Patterns, fit, sizes, materials and renders use no AI model.
 
-## Install
-
-In Claude Code:
-
-```
-/plugin install tabi-studio --marketplace GravelLabs/tabi-skill
-```
-
-In Codex:
-
-```
-codex plugin marketplace add GravelLabs/tabi-skill
-codex plugin add tabi-studio@tabi-studio
-```
-
-In Gemini CLI:
-
-```
-gemini extensions install https://github.com/GravelLabs/tabi-skill
-```
-
-Any other app that takes a remote MCP server can use `https://www.tabi.sh/api/mcp`.
-
 ## Your key
 
 Create a free test key in the [Tabi developer dashboard](https://www.tabi.sh/developers/dashboard?utm_source=github). The plugin asks for it once when you turn it on, keeps it in your system's credential store and sends it only to Tabi.
@@ -69,11 +46,11 @@ A test key covers drafting, patterns, fit, sizes, materials and watermarked prev
 
 ## What it sends
 
-The plugin is one set of instructions and a connection to Tabi's remote tool server. It contains no code or hooks, and it does not download any. To put game clothing on a character, you download `dress.mjs` yourself from the [game clothing guide](https://www.tabi.sh/developers/docs/examples/game-ready-3d-clothing-glb). It reads only the files you name, uses no network, and your character file is never uploaded. Your agent calls Tabi's tools over HTTPS with the key you entered. Those requests carry your garment description, the garment definition, any artwork you give it and any body measurements you give.
+The plugin is one set of instructions and a connection to Tabi's remote tool server. It contains no code or hooks, and it does not download or run any. Your agent calls Tabi's tools over HTTPS with the key you entered. Those requests carry your garment description, the garment definition, any artwork you give it and any body measurements you give. They go to `www.tabi.sh` and nowhere else from your machine. The section above says which of them Tabi passes to an AI model.
 
 ## Links
 
-- [Skill page](https://www.tabi.sh/developers/skill)
+- [Setup for each coding agent](https://www.tabi.sh/developers/skill)
 - [Guides and examples](https://www.tabi.sh/developers/docs)
 - [Privacy](https://www.tabi.sh/privacy)
 
